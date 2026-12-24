@@ -212,6 +212,8 @@ A servo under load can draw far more current than a USB port or the ESP32 board 
 
 The servo supply and the ESP32 must **share a ground**. The pulse is a voltage measured against ground, so the servo can only read it correctly if both sides use the same zero.
 
+![Wiring for the real arm: a separate 5 V supply feeds the four servos through a fuse and a switch, and its ground is shared with the ESP32](images/arm-wiring.png)
+
 ### Do
 
 Wire with all power off.
@@ -226,7 +228,8 @@ Wire with all power off.
 1. Connect each servo signal wire to its GPIO from the table.
 2. Connect each servo power and ground wire to the external supply, not to the ESP32.
 3. Connect the external supply ground to an ESP32 GND pin.
-4. Compare your wiring with `diagram.json`, wire by wire.
+4. Compare your wiring with the wiring diagram above, wire by wire. Do not copy the power wires in `diagram.json`: the simulator feeds the servos from the board's 5 V pin, which is not safe on the real arm. Only its four signal wires match yours.
+   The ESP32 `5V` pin stays empty.
 5. Where practical, remove the servo horns for the first power-on so nothing can strike a mechanical stop.
 6. Connect the ESP32 to the computer by USB. In PlatformIO, run **Project Tasks, physical, Upload**.
 7. Switch the servo supply on, with a hand near the switch. Type `?` in a serial terminal at 115200 baud.
@@ -237,11 +240,11 @@ If a joint stalls, vibrates, hits a stop or gets hot, switch the servo supply of
 
 ### Try your own change
 
-Draw the wiring diagram from memory, then compare it with `diagram.json`. Then plan a way to cut servo power quickly in an emergency, such as a switch in the supply line, and add it to your drawing.
+Draw the wiring diagram from memory, then compare it with the one in this chapter. Then plan a way to cut servo power quickly in an emergency, such as a switch in the supply line, and add it to your drawing.
 
 > **AI moment (3 min)**
 >
-> Ask your assistant for a checklist to run before powering four servos from an ESP32-C3. Compare it with this chapter and with `diagram.json`. Did it mention a separate supply and a shared ground? Add anything useful that is missing here, and cross out anything that is wrong. It cannot see your wires, so the checking is yours.
+> Ask your assistant for a checklist to run before powering four servos from an ESP32-C3. Compare it with this chapter and its wiring diagram. Did it mention a separate supply and a shared ground? Add anything useful that is missing here, and cross out anything that is wrong. It cannot see your wires, so the checking is yours.
 
 ## Chapter 6: Calibrate one joint at a time (20 min)
 

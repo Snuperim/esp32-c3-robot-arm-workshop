@@ -14,7 +14,7 @@ Install:
 
 1. [Visual Studio Code](https://code.visualstudio.com/)
 2. [PlatformIO IDE for VS Code](https://platformio.org/install/ide?install=vscode)
-3. [Wokwi for VS Code](https://docs.wokwi.com/vscode/getting-started)
+3. [Wokwi for VS Code](https://docs.wokwi.com/vscode/getting-started), only if you want to simulate inside VS Code
 4. [Webots R2025a](https://cyberbotics.com/)
 5. Git, if the project will be cloned or pushed from the terminal
 
@@ -87,6 +87,10 @@ At `HOME` the arm looks like an "L": the upper arm is vertical and the forearm i
 The arm's parts are STL files in `webots/meshes/` (millimetres, Z up, with the table at height 0). If the CAD model changes, export each part again with the same file name; the world scales them by 0.001 and needs no other change.
 
 ## 4. Run the ESP32 circuit in Wokwi
+
+The quickest way is the [workshop project on Wokwi](https://wokwi.com/projects/484511440867438593). Open it in a browser and press **Play**. It holds its own copy of the code, so it does not follow edits you make in VS Code.
+
+To simulate the files in your clone, use the Wokwi extension:
 
 1. Run **PlatformIO: Build**. The default environment is `wokwi`.
 2. Confirm the build finishes with `SUCCESS`.

@@ -34,7 +34,7 @@ The arm in Webots is the same 3D-printed design as the real arm. Its meshes are 
 
 ### Wokwi circuit simulation
 
-Run **PlatformIO: Build**, open `diagram.json`, and start **Wokwi: Start Simulator**. Type `h`, `t`, `p`, `x`, or `?` into Wokwi's built-in terminal and press Enter. The calibration commands (`b`/`s`/`e`/`g`, `+`/`-`, `]`/`[`, `c`) work the same way as in Webots.
+Open the **[workshop project on Wokwi](https://wokwi.com/projects/484511440867438593)** in a browser and press **Play**. You do not need to install anything or sign in. To run it inside VS Code instead, follow the quick start below. In either one, type `h`, `t`, `p`, `x`, or `?` into Wokwi's terminal and press Enter. The calibration commands (`b`/`s`/`e`/`g`, `+`/`-`, `]`/`[`, `c`) work the same way as in Webots.
 
 > **Hardware safety:** Do not power four servos from the ESP32 board's 5 V pin on a physical robot. Use a regulated external 5 V supply sized for the combined stall current, and connect the supply ground to the ESP32 ground. Calibrate every joint before running the automatic sequence.
 
@@ -49,7 +49,9 @@ Run **PlatformIO: Build**, open `diagram.json`, and start **Wokwi: Start Simulat
 
 The ranges are conservative starting values and are dependent on the individual hardware. Mechanical limits vary between robot arms and must be measured on the real assembly and updated + tested in this simulation.
 
-## Wokwi simulation quick start guide
+## Wokwi in VS Code quick start guide
+
+Workshop participants can skip this section and use the browser version. This route needs the Wokwi extension and its licence. Use it when you want to simulate the files in your own clone.
 
 ### 1. Install the required VS Code extensions
 
@@ -110,7 +112,7 @@ The ESP32-C3 and four virtual servos should appear.
 
 ### 5. Use the built-in Wokwi terminal
 
-The Wokwi terminal is the recommended interface for workshops. You do **not** need a physical COM port or PlatformIO Serial Monitor for the normal simulation workflow.
+You do **not** need a physical COM port or PlatformIO Serial Monitor for the normal simulation workflow.
 
 You should see:
 

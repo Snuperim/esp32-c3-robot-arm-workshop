@@ -17,14 +17,19 @@ If PowerShell shows a `>>` prompt after a manual launch command, press `Ctrl+C`:
 
 ## Recommended simulation workflow
 
-For workshop participants, use Wokwi's **built-in terminal** first:
+Workshop participants run the simulation in a browser:
 
-1. Run **PlatformIO: Build**.
-2. Confirm `.pio/build/wokwi/firmware.bin` exists.
-3. Open `diagram.json`.
-4. Start Wokwi.
-5. Use the terminal inside the Wokwi simulator.
-6. Type `?` or `t` and press Enter.
+1. Open the [workshop project on Wokwi](https://wokwi.com/projects/484511440867438593).
+2. Press **Play** and wait for the build.
+3. Click the black terminal, type `?` or `t` and press Enter.
+
+If something goes wrong there:
+
+- **The build waits or the servers are busy:** wait a minute and press **Play** again.
+- **Build failed!:** read the first error line. Reload the page to get the original code back. This removes your edits.
+- **The arm moves very slowly:** keep the Wokwi tab in view. Browsers slow down hidden pages.
+
+The Wokwi sections below are for the VS Code extension, which runs the firmware that PlatformIO builds on your laptop.
 
 A physical COM port is not required for Wokwi simulation.
 

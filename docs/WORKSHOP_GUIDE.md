@@ -22,18 +22,20 @@ By the end you should be able to:
 
 ## Before you start
 
-Complete the [pre-workshop setup](PRE_WORKSHOP.md) first. It takes 45 to 60 minutes. It ends with the virtual arm running on your own computer and a branch pushed to your own copy of the project.
+Complete the [pre-workshop setup](PRE_WORKSHOP.md) first. Allow up to an hour. By the end you will have run the virtual arm in your browser and pushed a branch to your own copy of the project.
 
 Read [AI_WORKFLOW.md](AI_WORKFLOW.md) once before the session. The **AI moment** boxes build on it.
 
 **Software you need**
 
-- Visual Studio Code with the PlatformIO IDE extension and the Wokwi for VS Code extension.
+- A web browser, for the [workshop project on Wokwi](https://wokwi.com/projects/484511440867438593).
+- Visual Studio Code and Git.
+- The PlatformIO IDE extension, on one or two laptops per group. These laptops upload to the real arm.
 - Webots R2025a is optional. It appears in the last chapter.
 
 The full install steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md). If something breaks, check [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-**Windows and Mac.** PlatformIO and the Wokwi extension are cross-platform and behave the same way. The Webots launcher script (`scripts/start-webots.ps1`) and its VS Code task are Windows only. On a Mac, open Webots yourself and load `webots/worlds/robot_arm.wbt`. This project has only been tested on Windows so far, so tell your facilitator if a step behaves differently on your machine.
+**Windows and Mac.** Wokwi runs in the browser, and PlatformIO is available for both systems. The Webots launcher script (`scripts/start-webots.ps1`) and its VS Code task are Windows only. On a Mac, open Webots yourself and load `webots/worlds/robot_arm.wbt`. This project has only been tested on Windows so far, so tell your facilitator if a step behaves differently on your machine.
 
 **Hardware per group**
 
@@ -51,7 +53,7 @@ The full install steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md). If something bre
 | 1 | Joints, links and poses | 15 |
 | 2 | Inspect and assemble the arm | 30 |
 | | Break | 10 |
-| 3 | Build and simulate in Wokwi | 20 |
+| 3 | Simulate in Wokwi | 20 |
 | 4 | How a servo is controlled | 15 |
 | 5 | Wire it safely | 15 |
 | 6 | Calibrate one joint at a time | 20 |
@@ -129,33 +131,31 @@ You should have a complete arm with no part rubbing another at the neutral pose.
 
 Pick one change to the design and predict its effect before you make it. For example, lengthen the moving jaw by 10 mm in CAD. Then open `tools/arm_poses.py`, change `FINGER_TIP` to match, and run `python tools/arm_poses.py`. Compare the new pick poses with the old ones.
 
-## Chapter 3: Build and simulate in Wokwi (20 min)
+## Chapter 3: Simulate in Wokwi (20 min)
 
 ### Explain
 
 Wokwi simulates the circuit and runs your real firmware on a virtual ESP32-C3. It shows servos turning and lets you type to the firmware, but it does not model mechanics, weight or power. That makes it a safe place to find mistakes before they can hurt a servo.
 
-PlatformIO has two build targets. The `wokwi` environment builds for a virtual board. The `physical` environment builds for the real ESP32-C3-DevKitC-02. You build for `wokwi` now and for `physical` in Chapter 5.
+You use Wokwi in the browser. The page holds a copy of the project's code and circuit, so `sketch.ino` there is the same code as `src/main.cpp` in the repository. The page is not connected to Git. When a change works, copy the lines you changed into `src/main.cpp` yourself. PlatformIO comes in at Chapter 5, when you build the same code for the real board.
 
 ### Do
 
-1. Open the repository root folder in VS Code.
-2. Run **PlatformIO: Build**. The default environment is `wokwi`.
-3. Check that this file now exists: `.pio/build/wokwi/firmware.bin`.
-4. Open `diagram.json` and run **Wokwi: Start Simulator**.
-5. Click the terminal built into the Wokwi window and type `?` and press Enter to see the menu. Then try `t` (test every joint), `h` (home) and `p` (pick and place).
+1. Open the [workshop project on Wokwi](https://wokwi.com/projects/484511440867438593).
+2. Press the green **Play** button and wait for the build. If the whole class presses it together, some builds may have to wait.
+3. Click the black terminal below the circuit. Type `?` and press Enter to see the menu. Then try `t` (test every joint), `h` (home) and `p` (pick and place).
 
-You should see all four virtual servos move when you run `t`.
+You should see all four virtual servos move when you run `t`. Keep the tab visible, because browsers slow down hidden pages.
 
-Wokwi runs the compiled file, so after any code change you must build again and restart the simulator.
+After any code change, stop the simulation and press **Play** again. Your edits disappear if you reload or close the tab.
 
 ### Try your own change
 
-Edit one pose in `src/main.cpp`, for example change the base angle of `PICK_APPROACH` from 45 to 60. Rebuild, restart Wokwi, run `p`, and watch which servo behaves differently.
+Edit one pose in `sketch.ino`, for example change the base angle of `PICK_APPROACH` from 45 to 60. Stop, press **Play**, run `p`, and watch which servo behaves differently.
 
 > **AI moment (3 min)**
 >
-> Break the build on purpose: delete one semicolon in `src/main.cpp` and build. Copy the error into your assistant using the template in [AI_WORKFLOW.md](AI_WORKFLOW.md) and ask for the cause. Fix it yourself, rebuild, then run `git diff` to confirm only that one line changed. Undo anything left over with `git restore src/main.cpp`.
+> Break the build on purpose: delete one semicolon in `sketch.ino` and press **Play**. Copy the error into your assistant using the template in [AI_WORKFLOW.md](AI_WORKFLOW.md) and ask for the cause. Fix it yourself, then press **Play** again to confirm it builds.
 
 ## Chapter 4: How a servo is controlled (15 min)
 
@@ -171,15 +171,15 @@ The code holds one setting per joint in a `CONFIG` table: the pin, the safe mini
 
 ### Do
 
-1. Open `src/main.cpp`. Find the `CONFIG` table, `writeJoint()`, `constrainPose()` and `moveTo()`.
+1. Open `src/main.cpp` in VS Code, or `sketch.ino` in Wokwi. Find the `CONFIG` table, `writeJoint()`, `constrainPose()` and `moveTo()`.
 2. Match the pins to the joints: GPIO 3 is the base, GPIO 4 the shoulder, GPIO 5 the elbow, GPIO 6 the gripper.
-3. Open `diagram.json` and trace each servo signal wire back to its GPIO.
+3. In Wokwi, look at the circuit and trace each servo signal wire back to its GPIO.
 
 You should find the same four pin numbers in the code and in the diagram.
 
 ### Try your own change
 
-Add a new `w` command that waves the arm. Define two poses above the limit-checking code:
+Add a new `w` command that waves the arm. Work in `sketch.ino` in Wokwi. Define two poses above the limit-checking code:
 
 ```cpp
 const Pose WAVE_A = { 90, 90, 60, 40 };
@@ -196,7 +196,7 @@ Then add this case in `loop()`, next to the other commands:
       break;
 ```
 
-Rebuild, restart Wokwi and type `w`. Then change the numbers to make a different gesture.
+Stop, press **Play** and type `w`. Then change the numbers to make a different gesture. To keep the command, copy both parts into `src/main.cpp`.
 
 > **AI moment (3 min)**
 >
@@ -231,7 +231,7 @@ Wire with all power off.
 4. Compare your wiring with the wiring diagram above, wire by wire. Do not copy the power wires in `diagram.json`: the simulator feeds the servos from the board's 5 V pin, which is not safe on the real arm. Only its four signal wires match yours.
    The ESP32 `5V` pin stays empty.
 5. Where practical, remove the servo horns for the first power-on so nothing can strike a mechanical stop.
-6. Connect the ESP32 to the computer by USB. In PlatformIO, run **Project Tasks, physical, Upload**.
+6. Connect the ESP32 by USB to a laptop that has PlatformIO. If you changed any code in Wokwi that you want on the real arm, copy it into `src/main.cpp` first. In PlatformIO, run **Project Tasks, physical, Upload**.
 7. Switch the servo supply on, with a hand near the switch. Type `?` in a serial terminal at 115200 baud.
 
 You should see the menu text, and the servos should move to the home pose one at a time.
@@ -337,7 +337,7 @@ Look back at what you built: a mechanical design, a circuit, a controller and a 
 
 1. Return the arm to `HOME` and switch off servo power before changing any wiring.
 2. Write down the calibrated limits for your arm.
-3. Check that both PlatformIO environments still build before you share your changes.
+3. On a laptop with PlatformIO, check that both environments (`wokwi` and `physical`) still build before you share your changes.
 4. Commit your calibration on your own branch. If you already made `my-arm` in the pre-workshop setup, run `git switch my-arm`. Otherwise run `git switch -c my-arm`. Then:
 
 ```text
@@ -387,9 +387,9 @@ The forearm outer plate is 180 mm long, so on a 180 mm bed it must go diagonally
 
 **Before the session**
 
-1. Clone this repository on every workshop computer.
-2. Run **PlatformIO: Build** and confirm the `wokwi` environment builds.
-3. Start Wokwi and confirm that `t` moves all four simulated servos in the built-in terminal.
+1. Open the [Wokwi project](https://wokwi.com/projects/484511440867438593) in a private browser window, press **Play**, and confirm that `t` moves all four simulated servos.
+2. If `src/main.cpp` or `diagram.json` has changed, copy the new version into the Wokwi project and save it. The two do not update each other.
+3. On each group's PlatformIO laptop, clone this repository and confirm that both the `wokwi` and `physical` environments build.
 4. Check every physical arm for loose fasteners and binding joints.
 5. Label the base, shoulder, elbow and gripper leads.
 6. Verify each external power supply and the common-ground connection.

@@ -119,11 +119,14 @@ The upper arm and forearm are each split into two printed pieces, a frame and an
 ### Do
 
 1. Spend 10 minutes inspecting the parts or the CAD model. Find the screw posts, the horn screw holes and the pedestal under the elbow servo.
-2. Assemble the arm from the base up: base plate and base servo, turntable on the base servo horn, shoulder servo in the tray, then the upper arm, the elbow servo, the forearm, the gripper servo and the jaws. Leave the centre screw out of every servo horn for now. The horns come off for the first power-on in Chapter 5, and you fit them properly there.
+2. Assemble the arm from the base up: base plate and base servo, turntable on the base servo horn, shoulder servo in the tray, then the upper arm, the elbow servo, the forearm, the gripper servo and the jaws. Your servos are labelled by joint, and each shaft is already at its home angle, so use each servo only where its label says.
+   - Do not turn a shaft, before or after its horn is on. If one gets turned, ask your facilitator to centre it again.
+   - Fit each horn with the arm in its home shape: base facing straight ahead, upper arm straight up, forearm level, and the moving jaw about 50° open. Then fit the horn's centre screw.
+   - The horn's teeth may leave a joint a few degrees off. `trim` corrects that in Chapter 6.
 3. Join each outer plate to its frame with three M3×12 screws.
 4. Check clearances by eye. For each joint, picture it moving through its range and look for parts that would rub or hit the table. You will test real movement in Chapter 6.
 
-You should have a complete arm with no part rubbing another at the neutral pose.
+You should have a complete arm in its home shape, with no part rubbing another.
 
 > **Facilitator note:** this order follows how the parts nest in the CAD model. A printed arm has not been assembled yet, so note anything that needs changing and update this chapter.
 
@@ -230,13 +233,11 @@ Wire with all power off.
 3. Connect the external supply ground to an ESP32 GND pin.
 4. Compare your wiring with the wiring diagram above, wire by wire. Do not copy the power wires in `diagram.json`: the simulator feeds the servos from the board's 5 V pin, which is not safe on the real arm. Only its four signal wires match yours.
    The ESP32 `5V` pin stays empty.
-5. Lift every servo horn off its shaft. A new servo can be at any angle, so an arm with its horns on could swing hard when it first gets power. If a horn will not come off, ask your facilitator before you switch on.
+5. Look at the arm. It should still be in its home shape: base straight ahead, upper arm straight up, forearm level, jaw open. If a joint has moved, do not push it back. Tell your facilitator before you switch on, because the arm could swing hard.
 6. Connect the ESP32 by USB to a laptop that has PlatformIO. If you changed any code in Wokwi that you want on the real arm, copy it into `src/main.cpp` first. In PlatformIO, run **Project Tasks, physical, Upload**.
-7. Switch the servo supply on, with a hand near the switch. Type `?` in a serial terminal at 115200 baud. The menu should appear, and the four servo shafts should turn to their home angles one at a time and stop.
-8. Switch the servo supply off and leave USB plugged in. Without turning the shafts, press each horn back on with the arm in its home shape: base facing straight ahead, upper arm straight up, forearm level, and the moving jaw about 50° open. The horn's teeth may leave a joint a few degrees off, which `trim` corrects in Chapter 6. Fit the centre screws.
-9. Move your hands clear and switch the servo supply on again.
+7. Keep hands clear of the arm and one hand near the switch. Switch the servo supply on, then type `?` in a serial terminal at 115200 baud.
 
-The arm should hold the home shape and barely move. If a joint jumps, switch the supply off and fit that horn again.
+You should see the menu text. The arm should hold its home shape and barely move. If a joint jumps, switch the supply off and tell your facilitator.
 
 If a joint stalls, vibrates, hits a stop or gets hot, switch the servo supply off immediately.
 
@@ -393,9 +394,22 @@ The forearm outer plate is 180 mm long, so on a 180 mm bed it must go diagonally
 2. If `src/main.cpp` or `diagram.json` has changed, copy the new version into the Wokwi project and save it. The two do not update each other.
 3. On each group's PlatformIO laptop, clone this repository and confirm that both the `wokwi` and `physical` environments build.
 4. Check every physical arm for loose fasteners and binding joints.
-5. Label the base, shoulder, elbow and gripper leads.
+5. Centre and label every servo, as described below.
 6. Verify each external power supply and the common-ground connection.
 7. Mark a safe pickup area and drop area.
 8. Keep one fully assembled reference arm ready for demonstrations.
+
+**Centre the servos before the build**
+
+Students build with the horns on, so each servo must already be at its home angle. One board sets four servos at a time. The home angles are 90° for the base, shoulder and elbow, and 40° for the gripper.
+
+1. Wire one ESP32-C3 and the external servo supply as in Chapter 5, with everything off. Upload the `physical` environment.
+2. Take the horns off four servos and plug them into the base, shoulder, elbow and gripper positions.
+3. Switch the servo supply on. Each shaft turns to its home angle and stops. If one buzzes, stalls or gets hot, switch off and set that servo aside.
+4. Switch the supply off, then unplug the servos without turning the shafts.
+5. Label each servo with the joint it was plugged in as. A gripper servo is at a different angle from the others, so they are not interchangeable.
+6. Repeat for every arm, plus one spare set. Bag each set of four so the shafts do not get knocked.
+
+Keep this board and supply set up during the session, so you can centre a servo again if someone turns its shaft.
 
 Do not hand out arms with unverified poses. The values in the repository are starting points for simulation and calibration.

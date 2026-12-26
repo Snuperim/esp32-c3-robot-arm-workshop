@@ -119,7 +119,7 @@ Before uploading or powering servos:
 - use a regulated external 5 V servo supply;
 - connect the external supply ground to ESP32 ground;
 - do not power all four servos through the ESP32 5 V pin;
-- remove loads or servo horns during initial calibration where practical; and
+- take the servo horns off for the first power-on, then fit them with the servos at their home angles ([Chapter 5](WORKSHOP_GUIDE.md), steps 5 to 9); and
 - test one joint at a time before running the automatic sequence.
 
 The example angle limits are conservative starting points, not guaranteed mechanical limits for every arm.

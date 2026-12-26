@@ -212,11 +212,12 @@ The repository has a separate PlatformIO environment named `physical` for the re
 1. Disconnect servo power while checking all signal and ground wiring.
 2. Connect each servo signal to the GPIO in the pin map.
 3. Connect the ESP32 ground and external servo-supply ground together.
-4. Remove servo horns or unload the joints for the first power-on where practical.
+4. Take the servo horns off for the first power-on.
 5. In PlatformIO, select **Project Tasks → physical → Build/Upload**.
-6. Select one joint (`b`, `s`, `e`, or `g`) and jog it with `+`/`-` in small steps. Record the range where it moves freely.
-7. Put those limits in the `CONFIG` table in `src/main.cpp`. If a servo turns the wrong way, set its `invert` flag; if a horn is slightly off, use `trim`.
-8. Run `t`, then check the poses one at a time before running `p`. Type `x` at any time to stop a movement.
+6. Switch the servo supply on and let the servos turn to their home angles. Switch it off, then fit the horns with the arm in its home shape. [Chapter 5](docs/WORKSHOP_GUIDE.md) has the details.
+7. Select one joint (`b`, `s`, `e`, or `g`) and jog it with `+`/`-` in small steps. Record the range where it moves freely.
+8. Put those limits in the `CONFIG` table in `src/main.cpp`. If a servo turns the wrong way, set its `invert` flag; if a horn is slightly off, use `trim`.
+9. Run `t`, then check the poses one at a time before running `p`. Type `x` at any time to stop a movement.
 
 Never force a stalled servo. Disconnect power if a joint reaches a mechanical stop, vibrates continuously, or becomes hot.
 

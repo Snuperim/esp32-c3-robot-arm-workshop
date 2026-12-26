@@ -119,7 +119,7 @@ The upper arm and forearm are each split into two printed pieces, a frame and an
 ### Do
 
 1. Spend 10 minutes inspecting the parts or the CAD model. Find the screw posts, the horn screw holes and the pedestal under the elbow servo.
-2. Assemble the arm from the base up: base plate and base servo, turntable on the base servo horn, shoulder servo in the tray, then the upper arm, the elbow servo, the forearm, the gripper servo and the jaws.
+2. Assemble the arm from the base up: base plate and base servo, turntable on the base servo horn, shoulder servo in the tray, then the upper arm, the elbow servo, the forearm, the gripper servo and the jaws. Leave the centre screw out of every servo horn for now. The horns come off for the first power-on in Chapter 5, and you fit them properly there.
 3. Join each outer plate to its frame with three M3×12 screws.
 4. Check clearances by eye. For each joint, picture it moving through its range and look for parts that would rub or hit the table. You will test real movement in Chapter 6.
 
@@ -230,11 +230,13 @@ Wire with all power off.
 3. Connect the external supply ground to an ESP32 GND pin.
 4. Compare your wiring with the wiring diagram above, wire by wire. Do not copy the power wires in `diagram.json`: the simulator feeds the servos from the board's 5 V pin, which is not safe on the real arm. Only its four signal wires match yours.
    The ESP32 `5V` pin stays empty.
-5. Where practical, remove the servo horns for the first power-on so nothing can strike a mechanical stop.
+5. Lift every servo horn off its shaft. A new servo can be at any angle, so an arm with its horns on could swing hard when it first gets power. If a horn will not come off, ask your facilitator before you switch on.
 6. Connect the ESP32 by USB to a laptop that has PlatformIO. If you changed any code in Wokwi that you want on the real arm, copy it into `src/main.cpp` first. In PlatformIO, run **Project Tasks, physical, Upload**.
-7. Switch the servo supply on, with a hand near the switch. Type `?` in a serial terminal at 115200 baud.
+7. Switch the servo supply on, with a hand near the switch. Type `?` in a serial terminal at 115200 baud. The menu should appear, and the four servo shafts should turn to their home angles one at a time and stop.
+8. Switch the servo supply off and leave USB plugged in. Without turning the shafts, press each horn back on with the arm in its home shape: base facing straight ahead, upper arm straight up, forearm level, and the moving jaw about 50° open. The horn's teeth may leave a joint a few degrees off, which `trim` corrects in Chapter 6. Fit the centre screws.
+9. Move your hands clear and switch the servo supply on again.
 
-You should see the menu text, and the servos should move to the home pose one at a time.
+The arm should hold the home shape and barely move. If a joint jumps, switch the supply off and fit that horn again.
 
 If a joint stalls, vibrates, hits a stop or gets hot, switch the servo supply off immediately.
 
@@ -258,7 +260,7 @@ For the gripper, 90° means the jaws touch, so the starting maximum is 88°. Sma
 
 ### Do
 
-1. Start at `HOME`, with all joints at 90°.
+1. Start at `HOME`: base, shoulder and elbow at 90°, gripper at 40°.
 2. Select one joint with `b`, `s`, `e` or `g`.
 3. Jog it by 1° with `+` and `-`, or by 5° with `]` and `[`.
 4. Note the angle at each end where the joint still moves freely, and stop before it strains.

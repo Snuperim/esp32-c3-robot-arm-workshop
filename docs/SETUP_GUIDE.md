@@ -137,13 +137,13 @@ The servo pulse range starts at a conservative 1000–2000 µs (`SERVO_MIN_US` a
 
 ### Pick-and-place positions
 
-The poses assume an object on the table about 110 mm in front of the base axis, with the table at the very bottom of the arm base. To plan another position:
+The poses assume an object 25 mm wide and 35 mm tall, with the table at the very bottom of the arm base. Measured from the base axis with the arm facing forward, the pick spot is 150 mm ahead and 35 mm to the arm's right. The drop spot is 35 mm ahead and 150 mm to the arm's left. The jaw sits about 81 mm to the left of the arm's centre line, so the spots are not in line with the arm. To plan another position:
 
 ```powershell
 python tools/arm_poses.py --reach 140 --pick-height 20
 ```
 
-The tool prints the eight poses and lines to paste into `src/main.cpp` and `webots/controllers/arm_controller/arm_controller.py`. Treat them as a starting point, and test each pose without an object first.
+The tool prints the eight poses, where to put the object, and lines to paste into `src/main.cpp` and `webots/controllers/arm_controller/arm_controller.py`. Treat them as a starting point, and test each pose without an object first.
 
 ## 6. Common Webots problems
 

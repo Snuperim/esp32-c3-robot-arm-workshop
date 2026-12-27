@@ -231,7 +231,7 @@ The movement code uses blocking delays to keep it approachable for a workshop. T
 
 ## Pick-and-place poses
 
-The poses are worked out for an object on the table about 110 mm in front of the base axis, with the table at the very bottom of the arm base (height 0). The shoulder axis is 87.5 mm above the table, so the arm has to lean well forward to reach it: at the pick position the shoulder is near 132° and the elbow near 124°.
+The poses are worked out for an object 25 mm wide and 35 mm tall, with the table at the very bottom of the arm base (height 0). Measured from the base axis with the arm facing forward, the pick spot is 150 mm ahead and 35 mm to the arm's right. The drop spot is 35 mm ahead and 150 mm to the arm's left. The jaw sits about 81 mm to the left of the arm's centre line, so the spots are not in line with the arm. These figures come from the CAD, so check them on the real arm. The shoulder axis is 87.5 mm above the table, so the arm has to lean well forward to reach it: at the pick position the shoulder is near 132° and the elbow near 124°.
 
 The end effector is one servo with two straight jaws, like tweezers: a fixed jaw on the forearm and a moving jaw on the servo horn, driven 1:1. At gripper angle 90° the jaws touch and a smaller angle opens the moving jaw (40° is about 50° open, wide enough for a 25 mm object). The `GRAB` angle of 58° closes on a 25 mm object, so tune it for your own.
 
@@ -241,7 +241,7 @@ To plan a different position, run:
 python tools/arm_poses.py --reach 140 --pick-height 20
 ```
 
-It prints the eight poses and ready-to-paste lines for `src/main.cpp` and `arm_controller.py`. Treat the result as a starting point and tune it on the real arm.
+It prints the eight poses, where to put the object, and ready-to-paste lines for `src/main.cpp` and `arm_controller.py`. Treat the result as a starting point and tune it on the real arm.
 
 ## Repository layout
 

@@ -63,8 +63,8 @@ LIMITS = {
 # Angles are servo degrees; 90 = neutral (upper arm vertical,
 # forearm horizontal). For the gripper, 90 = jaws touching and
 # a smaller angle opens the jaw (40 is about 50 degrees open).
-# They were worked out for an object on the table about
-# 110 mm in front of the base axis.
+# They were worked out for an object 150 mm ahead of the base
+# axis and 35 mm to the arm's right.
 # Regenerate with:  python tools/arm_poses.py --reach 140
 # ============================================================
 

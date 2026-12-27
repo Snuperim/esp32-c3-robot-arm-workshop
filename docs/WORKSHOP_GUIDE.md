@@ -43,7 +43,7 @@ The full install steps are in [SETUP_GUIDE.md](SETUP_GUIDE.md). If something bre
 - the printed arm parts and four MG996R servos with horns and screws (the facilitator section at the end lists them);
 - one regulated 5 V supply that can deliver enough current for four servos;
 - jumper wires, with one used as the shared ground;
-- one lightweight object, about 25 mm wide, for the final challenge.
+- one lightweight object, 25 mm wide and 35 mm tall, for the final challenge.
 
 ## Session plan (3 hours)
 
@@ -316,9 +316,10 @@ You now have everything the sequence needs: limits that protect the joints, pose
 
 ### Do
 
-1. Place the object at the pick spot, about 110 mm in front of the base.
-2. Run `p`. If anything goes wrong, type `x` to stop.
-3. Watch where it fails: a missed grab, a drop, or a collision. Fix the pose that causes it and run again.
+1. Mark the two spots on the table. Measure from the base axis with the arm facing forward. The pick spot is 150 mm ahead and 35 mm to the arm's right. The drop spot is 35 mm ahead and 150 mm to the arm's left.
+2. Put the middle of the object on the pick spot, turned 45° so that one flat side faces the fixed jaw.
+3. Run `p`. If anything goes wrong, type `x` to stop.
+4. Watch where it fails: a missed grab, a drop, or a collision. Fix the pose that causes it and run again.
 
 You should see the arm pick up the object and set it down at the drop spot.
 
